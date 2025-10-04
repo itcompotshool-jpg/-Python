@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html>
+<head>
+            <style></style>
+        </head>
+        <body>
+            
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PythoWEb</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #ff6b6b;
+            --dark: #0a0a14;
+            --darker: #050508;
+            --light: #f0f8ff;
+            --gray: #2a2a3c;
+            --transition: all 0.3s ease;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            padding-top: var(--header-height);
+        }
+
+        /* Анимированный фон */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: float 15s infinite linear;
+        }
+
+        .shape:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: var(--primary);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            background: var(--secondary);
+            top: 60%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: #9c27b0;
+            top: 30%;
+            left: 70%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 100px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+        }
+
+        /* Хедер и навигация */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 20, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0 20px;
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px var(--primary);
+            }
+            to {
+                text-shadow: 0 0 20px var(--primary), 0 0 30px var(--secondary);
+            }
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--light);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: var(--dark);
+        }
+
+        /* Контент */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        section.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--secondary);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Календарь */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .month {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .month-title {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .day-header {
+            text-align: center;
+            font-weight: 600;
+            padding: 5px;
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+
+        .day {
+            text-align: center;
+            padding: 8px 5px;
+            border-radius: 5px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .day.lesson {
+            background: rgba(0, 212, 255, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .day.weekend {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--secondary);
+        }
+
+        .day:hover {
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Редактор кода */
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .editor-header {
+            background: #2d2d30;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .editor-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .editor-actions button {
+            background: #3e3e42;
+            border: none;
+            color: #ccc;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .editor-actions button:hover {
+            background: #007acc;
+            color: white;
+        }
+
+        .code-area {
+            width: 100%;
+            min-height: 200px;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+
+        .code-output {
+            background: #1e1e1e;
+            padding: 15px;
+            border-top: 1px solid #2d2d30;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #d4d4d4;
+            white-space: pre-wrap;
+        }
+
+        /* Словари и примеры */
+        .dictionary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .dictionary-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .dictionary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .term {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .definition {
+            color: #ccc;
+        }
+
+        .example {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid var(--primary);
+            border-radius: 0 5px 5px 0;
+            overflow-x: auto;
+        }
+
+        .correct {
+            border-left-color: #4CAF50;
+        }
+
+        .incorrect {
+            border-left-color: #f44336;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* Настройки */
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .platform-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .platform-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-list {
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        .app-item {
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .app-item:last-child {
+            border-bottom: none;
+        }
+
+        .app-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .app-desc {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin: 0.5rem 0;
+        }
+
+        .app-link {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .app-link:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Телеграм канал */
+        .telegram-section {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .telegram-btn {
+            display: inline-flex;
+            align-items: center;
+            background: #0088cc;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 136, 204, 0.4);
+        }
+
+        .telegram-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 136, 204, 0.6);
+        }
+
+        .telegram-btn i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            :root {
+                --header-height: 60px;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: var(--header-height);
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - var(--header-height));
+                background: rgba(10, 10, 20, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+                padding: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            section {
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            h3 {
+                font-size: 1.2rem;
+            }
+            
+            .calendar-container, .dictionary-grid, .settings-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .days-grid {
+                gap: 3px;
+            }
+            
+            .day {
+                padding: 5px 3px;
+                font-size: 0.8rem;
+            }
+            
+            .code-area {
+                font-size: 12px;
+                min-height: 150px;
+            }
+            
+            .code-output {
+                font-size: 12px;
+                min-height: 80px;
+            }
+            
+            .editor-actions {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .editor-actions button {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+            
+            .telegram-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        /* Адаптивность для очень маленьких экранов */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            section {
+                padding: 1rem;
+            }
+            
+            .month {
+                padding: 0.8rem;
+            }
+            
+            .day {
+                padding: 4px 2px;
+                font-size: 0.7rem;
+            }
+            
+            .dictionary-card, .platform-card {
+                padding: 1rem;
+            }
+            
+            .app-link {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Адаптивность для больших экранов */
+        @media (min-width: 1200px) {
+            .container {
+                max-width: 1400px;
+            }
+            
+            .calendar-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .dictionary-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .settings-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+
+
+    <!--фон-->
+    <div class="bg-animation">
+        <div class="floating-shapes">
+            <div class="shape" style="animation: 15s linear 1.93621s infinite normal none running float;"></div>
+            <div class="shape" style="animation: 15s linear 3.92408s infinite normal none running float;"></div>
+            <div class="shape" style="animation: 15s linear 3.57731s infinite normal none running float;"></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">PythoWeb</div>
+        <button class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <nav>
+            <button class="nav-btn active" data-target="calendar">Календарь</button>
+            <button class="nav-btn" data-target="basics">Основы Python</button>
+            <button class="nav-btn" data-target="dictionary">Словари</button>
+            <button class="nav-btn" data-target="editor">Редактор кода</button>
+            <button class="nav-btn" data-target="settings">Настройки</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+            <!--Календарь-->
+            <section id="calendar" class="active">
+                <h2>Календарь занятий</h2>
+                <p>Занятия проходят вторник и выходные дни. Следующие 3 месяца:</p>
+                
+                <div class="calendar-container">
+                   
+                    <div class="month">
+                        <div class="month-title">Октябрь 2025</div>
+                        <div class="days-grid">
+                            <div class="day-header">Пн</div>
+                            <div class="day-header">Вт</div>
+                            <div class="day-header">Ср</div>
+                            <div class="day-header">Чт</div>
+                            <div class="day-header">Пт</div>
+                            <div class="day-header">Сб</div>
+                            <div class="day-header">Вс</div>
+                            
+                            <!-- Заполнение дней -->
+                            <div class="day"></div>
+                            <div class="day lesson"></div>
+                            <div class="day">1</div>
+                            <div class="day">2</div>
+                            <div class="day">3</div>
+                            <div class="day weekend">4</div>
+                            <div class="day weekend">5</div>
+                            
+                            <div class="day">6</div>
+                            <div class="day lesson">7</div>
+                            <div class="day">8</div>
+                            <div class="day">9</div>
+                            <div class="day">10</div>
+                            <div class="day weekend">11</div>
+                            <div class="day weekend">12</div>
+                            
+                            <div class="day">13</div>
+                            <div class="day lesson">14</div>
+                            <div class="day">15</div>
+                            <div class="day">16</div>
+                            <div class="day">17</div>
+                            <div class="day weekend">18</div>
+                            <div class="day weekend">19</div>
+                            
+                            <div class="day">20</div>
+                            <div class="day lesson">21</div>
+                            <div class="day">22</div>
+                            <div class="day">23</div>
+                            <div class="day">24</div>
+                            <div class="day weekend">25</div>
+                            <div class="day weekend">26</div>
+                            <div class="day">27</div>
+                            <div class="day lesson">28</div>
+                            <div class="day">29</div>
+                            <div class="day">30</div>
+                            <div class="day">31</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Месяц 2 -->
+                    <div class="month">
+                        <div class="month-title">Ноябрь 2025</div>
+                        <div class="days-grid">
+                            <div class="day-header">Пн</div>
+                            <div class="day-header">Вт</div>
+                            <div class="day-header">Ср</div>
+                            <div class="day-header">Чт</div>
+                            <div class="day-header">Пт</div>
+                            <div class="day-header">Сб</div>
+                            <div class="day-header">Вс</div>
+                            
+                            <!-- Заполнение дней -->
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day weekend">1</div>
+                            <div class="day weekend">2</div>
+                            
+                            <div class="day">3</div>
+                            <div class="day lesson">4</div>
+                            <div class="day">5</div>
+                            <div class="day">6</div>
+                            <div class="day">7</div>
+                            <div class="day weekend">8</div>
+                            <div class="day weekend">9</div>
+                            
+                            <div class="day">10</div>
+                            <div class="day lesson">11</div>
+                            <div class="day">12</div>
+                            <div class="day">13</div>
+                            <div class="day">14</div>
+                            <div class="day weekend">15</div>
+                            <div class="day weekend">16</div>
+                            
+                            <div class="day">17</div>
+                            <div class="day lesson">18</div>
+                            <div class="day">19</div>
+                            <div class="day">20</div>
+                            <div class="day">21</div>
+                            <div class="day weekend">22</div>
+                            <div class="day weekend">23</div>
+                            
+                            <div class="day">24</div>
+                            <div class="day lesson">25</div>
+                            <div class="day">26</div>
+                            <div class="day">27</div>
+                            <div class="day">28</div>
+                            <div class="day weekend">29</div>
+                            <div class="day weekend">30</div>
+                            
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Месяц 3 -->
+                    <div class="month">
+                        <div class="month-title">Декабрь 2025</div>
+                        <div class="days-grid">
+                            <div class="day-header">Пн</div>
+                            <div class="day-header">Вт</div>
+                            <div class="day-header">Ср</div>
+                            <div class="day-header">Чт</div>
+                            <div class="day-header">Пт</div>
+                            <div class="day-header">Сб</div>
+                            <div class="day-header">Вс</div>
+                            
+                            <!-- Дни-->
+                            <div class="day">1</div>
+                            <div class="day lesson">2</div>
+                            <div class="day">3</div>
+                            <div class="day">4</div>
+                            <div class="day">5</div>
+                            <div class="day weekend">6</div>
+                            <div class="day weekend">7</div>
+                            
+                            <div class="day">8</div>
+                            <div class="day lesson">9</div>
+                            <div class="day">10</div>
+                            <div class="day">11</div>
+                            <div class="day">12</div>
+                            <div class="day weekend">13</div>
+                            <div class="day weekend">14</div>
+                            
+                            <div class="day">15</div>
+                            <div class="day lesson">16</div>
+                            <div class="day">17</div>
+                            <div class="day">18</div>
+                            <div class="day">19</div>
+                            <div class="day weekend">20</div>
+                            <div class="day weekend">21</div>
+                            
+                            <div class="day">22</div>
+                            <div class="day lesson">23</div>
+                            <div class="day">24</div>
+                            <div class="day">25</div>
+                            <div class="day">26</div>
+                            <div class="day weekend">27</div>
+                            <div class="day weekend">28</div>
+                            
+                            <div class="day">29</div>
+                            <div class="day lesson">30</div>
+                            <div class="day">31</div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                            <div class="day"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Основа -->
+            <section id="basics" class="active">
+                <h2>Основы Python</h2>
+                <p>Python - основа учим</p>
+                
+                <h3>Что такое Python и где его применять?</h3>
+                <p>Цели на 3 месяца:</p>
+                <ul>
+                    <li>Кибербезопасность (взлом,защита)</li>
+                    <li>База Python</li>
+                    <li>Автоматизация и скрипты</li>
+                    <li>Кибербезопасность и тестирование на проникновение</li>
+                    <li>Кодинг</li>
+                </ul>
+                
+                <h3>Примеры кода: правильно и неправильно</h3>
+                
+                <div class="example correct">
+                    <strong>Правильно:</strong> Читаемый код с правильными отступами
+                    <pre><code># Правильное использование отступов
+def calculate_sum(a, b):
+    result = a + b
+    return result
+
+# Четкие и понятные имена переменных
+user_age = 25
+user_name = "Алексей"</code></pre>
+                </div>
+                
+                <div class="example incorrect">
+                    <strong>Неправильно:</strong> Код без отступов и с плохими именами переменных
+                    <pre><code># Неправильные отступы
+def calculate_sum(a, b):
+result = a + b
+return result
+
+# Непонятные имена переменных
+x = 25
+y = "Алексей"</code></pre>
+                </div>
+            </section>
+
+            <!-- Словари -->
+            <section id="dictionary" class="active">
+                <h2>Словари Python</h2>
+                <p>Важные концепции и термины, которые нужно знать при изучении Python.</p>
+                
+                <div class="dictionary-grid">
+                    <div class="dictionary-card">
+                        <div class="term">Переменные</div>
+                        <div class="definition">Контейнеры для хранения данных. В Python переменные создаются при первом присвоении значения.</div>
+                        <div class="example">
+                            <pre><code>name = "Иван"
+age = 30
+is_student = True</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-card">
+                        <div class="term">Операторы</div>
+                        <div class="definition">Символы, которые выполняют операции над переменными и значениями.</div>
+                        <div class="example">
+                            <pre><code># Арифметические операторы
+a = 10 + 5  # Сложение
+b = 10 - 5  # Вычитание
+c = 10 * 5  # Умножение
+d = 10 / 5  # Деление</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-card">
+                        <div class="term">Синтаксис</div>
+                        <div class="definition">Набор правил, определяющих как пишутся и комбинируются инструкции Python.</div>
+                        <div class="example">
+                            <pre><code># Правильный синтаксис условия
+if age &gt;= 18:
+    print("Взрослый")
+else:
+    print("Ребенок")</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-card">
+                        <div class="term">Управляющие конструкции</div>
+                        <div class="definition">Инструкции, которые управляют потоком выполнения программы.</div>
+                        <div class="example">
+                            <pre><code># Условные операторы
+if condition:
+    # выполнить код
+elif another_condition:
+    # выполнить другой код
+else:
+    # выполнить код по умолчанию</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-card">
+                        <div class="term">Библиотеки для кибербезопасности</div>
+                        <div class="definition">Специальные модули Python для задач безопасности.</div>
+                        <div class="example">
+                            <pre><code># Примеры библиотек
+import socket  # Для сетевых операций
+import hashlib  # Для хэширования
+import cryptography  # Для шифрования
+import scapy  # Для работы с сетевыми пакетами</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="dictionary-card">
+                        <div class="term">Защита кода</div>
+                        <div class="definition">Методы обеспечения безопасности Python-приложений.</div>
+                        <div class="example">
+                            <pre><code># Важные практики безопасности
+# 1. Валидация входных данных
+# 2. Использование подготовленных запросов
+# 3. Шифрование конфиденциальных данных
+# 4. Регулярное обновление зависимостей</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Редактор кода -->
+            <section id="editor" class="active">
+                <h2>Онлайн редактор кода</h2>
+                <p>Попробуйте написать и выполнить Python код прямо в браузере. Это упрощенный редактор для обучения.</p>
+                
+                <div class="code-editor">
+                    <div class="editor-header">
+                        <div class="editor-title">main.py</div>
+                        <div class="editor-actions">
+                            <button id="run-btn">Запуск</button>
+                            <button id="clear-btn">Очистить</button>
+                        </div>
+                    </div>
+                    <textarea class="code-area" id="code-input" placeholder="Введите ваш Python код здесь..."># Простой пример Python кода
+print("Привет, мир!")
+
+# Пример цикла
+for i in range(5):
+    print(f"Число: {i}")
+
+# Пример функции
+def greet(name):
+    return f"Привет, {name}!"
+
+print(greet("студент"))</textarea>
+                    <div class="code-output" id="code-output">
+                        Результат выполнения появится здесь...
+                    </div>
+                </div>
+            </section>
+
+            <!-- Настройки -->
+            <section id="settings" class="active">
+                <h2>Настройки окружения</h2>
+                <p>Установите необходимое программное обеспечение для начала работы с Python.</p>
+                
+                <div class="settings-grid">
+                    <div class="platform-card">
+                        <div class="platform-icon">📱</div>
+                        <h3>Для Android</h3>
+                        <p>Приложения для программирования на Python с мобильного устройства:</p>
+                        
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-name">Pydroid 3</div>
+                                <div class="app-desc">Мощная IDE для Python с поддержкой библиотек</div>
+                                <a href="https://play.google.com/store/apps/details?id=ru.iiec.pydroid3" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                            
+                            <div class="app-item">
+                                <div class="app-name">PhoneSplote</div>
+                                <div class="app-desc">Доступ к устройству на Android</div>
+                                <a href="https://github.com/AzeemIdrisi/PhoneSploit-Pro" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                            
+                            <div class="app-item">
+                                <div class="app-name">Termux</div>
+                                <div class="app-desc">Эмулятор терминала с поддержкой Python</div>
+                                <a href="https://play.google.com/store/apps/details?id=com.termux" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-card">
+                        <div class="platform-icon">💻</div>
+                        <h3>Для ПК (Windows/Mac/Linux)</h3>
+                        <p>Программы для полноценной разработки на Python:</p>
+                        
+                        <div class="app-list">
+                            <div class="app-item">
+                                <div class="app-name">Pype</div>
+                                <div class="app-desc">Взлом на Pypi</div>
+                                <a href="https://pypi.org/" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                            
+                            <div class="app-item">
+                                <div class="app-name">Visual Studio Code</div>
+                                <div class="app-desc">Редактор кода с поддержкой Python</div>
+                                                                <a href="https://code.visualstudio.com/" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                            
+                            <div class="app-item">
+                                <div class="app-name">PyCharm Community</div>
+                                <div class="app-desc">Специализированная IDE для Python</div>
+                                <a href="https://www.jetbrains.com/pycharm/download/" class="app-link" target="_blank">Скачать</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3>Рекомендации по установке</h3>
+                <p>Для начинающих рекомендуется установить Python с официального сайта и использовать Visual Studio Code как редактор кода.</p>
+                
+                <div class="example correct">
+                    <strong>Проверка установки Python:</strong>
+                    <pre><code># Откройте терминал/командную строку и введите:
+python --version
+# или
+python3 --version
+
+# Должна отобразиться версия Python, например:
+# Python 3.9.7</code></pre>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Телеграм канал -->
+        <section class="telegram-section active">
+            <h2>Присоединяйтесь к нашему Telegram каналу!</h2>
+            <p>Telegram канал</p>
+            <a href="https://t.me/+QCbrXe9ynqM3NWM6" class="telegram-btn" target="_blank">
+                <i class="fab fa-telegram"></i>
+                Подписаться на канал
+            </a>
+        </section>
+    </div>
+
+    <footer>
+        <p>PythoWeb - Обучение Python и кибербезопасности © 2025</p>
+        <p>Web-мания + Quorvox_team</p>
+    </footer>
+
+    <script>
+        // Навигация между разделами
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('section');
+            const menuToggle = document.querySelector('.menu-toggle');
+            const nav = document.querySelector('nav');
+            
+            // Обработчик клика по кнопкам навигации
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Убираем активный класс у всех кнопок и секций
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Добавляем активный класс текущей кнопке и целевой секции
+                    this.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                    
+                    // Закрываем меню на мобильных устройствах
+                    if (window.innerWidth <= 768) {
+                        nav.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Переключение мобильного меню
+            menuToggle.addEventListener('click', function() {
+                nav.classList.toggle('active');
+            });
+            
+            // Закрытие меню при клике вне его области
+            document.addEventListener('click', function(event) {
+                if (!nav.contains(event.target) && !menuToggle.contains(event.target)) {
+                    nav.classList.remove('active');
+                }
+            });
+            
+            // Редактор кода
+            const runBtn = document.getElementById('run-btn');
+            const clearBtn = document.getElementById('clear-btn');
+            const codeInput = document.getElementById('code-input');
+            const codeOutput = document.getElementById('code-output');
+            
+            runBtn.addEventListener('click', function() {
+                const code = codeInput.value;
+                codeOutput.textContent = 'Выполнение кода...';
+                
+                // Имитация выполнения кода (в реальном приложении здесь был бы бэкенд)
+                setTimeout(() => {
+                    try {
+                        // В реальном приложении здесь был бы вызов API для выполнения кода
+                        // Для демонстрации просто покажем введенный код
+                        codeOutput.textContent = `Код выполнен успешно!\n\nРезультат:\n${code.replace(/print\("(.*?)"\)/g, '$1')}`;
+                    } catch (error) {
+                        codeOutput.textContent = `Ошибка: ${error.message}`;
+                    }
+                }, 1000);
+            });
+            
+            clearBtn.addEventListener('click', function() {
+                codeInput.value = '';
+                codeOutput.textContent = 'Результат выполнения появится здесь...';
+            });
+            
+            // Плавное появление секций при скролле
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                if (!section.classList.contains('active')) {
+                    observer.observe(section);
+                }
+            });
+            
+            // Анимация плавающих элементов
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach(shape => {
+                const randomX = Math.random() * 20 - 10;
+                const randomY = Math.random() * 20 - 10;
+                shape.style.animation = `float 15s infinite linear ${Math.random() * 5}s`;
+            });
+        });
+    </script>
+
+
+            <script></script>
+        
+    
+</body>
